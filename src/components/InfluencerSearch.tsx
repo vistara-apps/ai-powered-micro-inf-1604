@@ -14,7 +14,11 @@ interface Influencer {
   verified: boolean;
 }
 
-const InfluencerSearch: React.FC = () => {
+interface InfluencerSearchProps {
+  onViewInfluencer: (id: number) => void;
+}
+
+const InfluencerSearch: React.FC<InfluencerSearchProps> = ({ onViewInfluencer }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedInfluencers, setSelectedInfluencers] = useState<number[]>([]);
@@ -138,12 +142,11 @@ const InfluencerSearch: React.FC = () => {
         {filteredInfluencers.map((influencer) => (
           <div
             key={influencer.id}
-            className={`bg-dark-800 rounded-lg p-6 border transition-all cursor-pointer ${
+            className={`bg-dark-800 rounded-lg p-6 border transition-all ${
               selectedInfluencers.includes(influencer.id)
                 ? 'border-blue-500 bg-blue-500/10'
                 : 'border-dark-700 hover:border-dark-600'
             }`}
-            onClick={() => toggleSelection(influencer.id)}
           >
             <div className="flex items-center space-x-4 mb-4">
               <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold">
@@ -186,6 +189,25 @@ const InfluencerSearch: React.FC = () => {
               <div className="flex items-center justify-between pt-2 border-t border-dark-700">
                 <span className="text-sm text-dark-400">Rate per post</span>
                 <span className="font-medium text-green-400">{influencer.rate}</span>
+              </div>
+              
+              <div className="flex justify-between mt-4 pt-2 border-t border-dark-700">
+                <button 
+                  onClick={() => onViewInfluencer(influencer.id)}
+                  className="text-blue-500 hover:text-blue-400 text-sm font-medium"
+                >
+                  View Profile
+                </button>
+                <button 
+                  onClick={() => toggleSelection(influencer.id)}
+                  className={`text-sm font-medium ${
+                    selectedInfluencers.includes(influencer.id)
+                      ? 'text-red-500 hover:text-red-400'
+                      : 'text-green-500 hover:text-green-400'
+                  }`}
+                >
+                  {selectedInfluencers.includes(influencer.id) ? 'Deselect' : 'Select'}
+                </button>
               </div>
             </div>
           </div>

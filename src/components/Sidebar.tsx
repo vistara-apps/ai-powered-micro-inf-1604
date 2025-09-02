@@ -5,7 +5,8 @@ import {
   Target, 
   TrendingUp, 
   Settings,
-  Home
+  Home,
+  Sparkles
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -19,6 +20,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => {
     { id: 'influencers', icon: Users, label: 'Influencers' },
     { id: 'campaigns', icon: Target, label: 'Campaigns' },
     { id: 'analytics', icon: BarChart3, label: 'Analytics' },
+    { id: 'ai-matching', icon: Sparkles, label: 'AI Matching' },
   ];
 
   return (

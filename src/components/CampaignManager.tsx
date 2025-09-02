@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Calendar, DollarSign, Users, TrendingUp, Edit, Trash2 } from 'lucide-react';
+import { Plus, Calendar, DollarSign, Users, TrendingUp, Edit, Trash2, Eye } from 'lucide-react';
 
 interface Campaign {
   id: number;
@@ -14,7 +14,11 @@ interface Campaign {
   spent: string;
 }
 
-const CampaignManager: React.FC = () => {
+interface CampaignManagerProps {
+  onViewCampaign: (id: number) => void;
+}
+
+const CampaignManager: React.FC<CampaignManagerProps> = ({ onViewCampaign }) => {
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [newCampaign, setNewCampaign] = useState({
     name: '',
@@ -214,10 +218,17 @@ const CampaignManager: React.FC = () => {
                   </td>
                   <td className="px-6 py-4 text-sm">
                     <div className="flex space-x-2">
-                      <button className="text-blue-400 hover:text-blue-300">
+                      <button 
+                        className="text-green-400 hover:text-green-300"
+                        onClick={() => onViewCampaign(campaign.id)}
+                        title="View Campaign"
+                      >
+                        <Eye className="h-4 w-4" />
+                      </button>
+                      <button className="text-blue-400 hover:text-blue-300" title="Edit Campaign">
                         <Edit className="h-4 w-4" />
                       </button>
-                      <button className="text-red-400 hover:text-red-300">
+                      <button className="text-red-400 hover:text-red-300" title="Delete Campaign">
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
